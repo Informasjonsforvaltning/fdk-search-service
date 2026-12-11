@@ -20,6 +20,7 @@ fun InformationModel.toSearchObject(id: String, timestamp: Long, deleted: Boolea
     losTheme = losTheme?.toSet(),
     organization = publisher,
     provenance = null,
+    wasGeneratedBy = null,
     searchType = SearchType.INFORMATION_MODEL,
     spatial = null,
     title = title,

@@ -21,6 +21,7 @@ fun Event.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false) 
     losTheme = null,
     organization = catalog?.publisher,
     provenance = null,
+    wasGeneratedBy = null,
     searchType = SearchType.EVENT,
     spatial = null,
     title = title,

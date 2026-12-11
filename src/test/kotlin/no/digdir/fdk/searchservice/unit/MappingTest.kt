@@ -5,6 +5,7 @@ import no.digdir.fdk.searchservice.data.NATIONAL_BASIC_DATA_TYPE
 import no.digdir.fdk.searchservice.data.TEST_CONCEPT_HIT_ALL_FIELDS
 import no.digdir.fdk.searchservice.data.TEST_DATASET_FILTERS
 import no.digdir.fdk.searchservice.data.TEST_DATASET_HIT_ALL_FIELDS
+import no.digdir.fdk.searchservice.data.TEST_DATASET_HIT_IS_OPEN
 import no.digdir.fdk.searchservice.mapper.toSearchObject
 import no.digdir.fdk.searchservice.model.LocalizedStrings
 import org.junit.jupiter.api.Tag
@@ -34,6 +35,14 @@ class MappingTest {
         assertEquals(
             setOf(EU_HVD_DATASET_TYPE, NATIONAL_BASIC_DATA_TYPE),
             TEST_DATASET_FILTERS.toSearchObject(id = "1234", timestamp = 1727765537686).datasetType?.map { it.uri }?.toSet(),
+        )
+    }
+
+    @Test
+    fun `wasGeneratedBy from the parsed dataset is mapped`() {
+        assertEquals(
+            setOf("collecting-from-user", "ai-creation"),
+            TEST_DATASET_HIT_IS_OPEN.toSearchObject(id = "1234", timestamp = 1727765537686).wasGeneratedBy?.map { it.code }?.toSet(),
         )
     }
 

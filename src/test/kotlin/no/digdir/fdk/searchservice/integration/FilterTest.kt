@@ -208,6 +208,23 @@ class FilterTest : ApiTestContext() {
                 result.hits.all { dataset -> dataset.provenance?.code in validValues },
             )
         }
+
+        @Test
+        fun `filter datasets on a provenance activity type from wasGeneratedBy`() {
+            val result = searchWithFilters(searchFilter.copy(provenance = SearchFilter(listOf("ai-creation"))))
+            Assertions.assertEquals(listOf("dataset.uri.2"), result.hits.map { it.uri })
+        }
+
+        @Test
+        fun `filter datasets on old and new provenance values matches either field`() {
+            val result = searchWithFilters(searchFilter.copy(provenance = SearchFilter(listOf("BRUKER", "collecting-from-user"))))
+            Assertions.assertTrue(result.hits.map { it.uri }.containsAll(listOf(TEST_DATASET_FILTERS.uri, "dataset.uri.2")))
+            Assertions.assertTrue(
+                result.hits.all { dataset ->
+                    dataset.provenance?.code == "BRUKER" || dataset.wasGeneratedBy?.any { it.code == "collecting-from-user" } == true
+                },
+            )
+        }
     }
 
     @Nested

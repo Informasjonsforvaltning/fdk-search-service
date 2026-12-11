@@ -47,6 +47,7 @@ data class SearchObject(
     val isRelatedToTransportportal: Boolean?,
     val dcatProfiles: Set<String>?,
     val datasetType: Set<ReferenceDataCode>?,
+    val wasGeneratedBy: Set<ReferenceDataCode>?,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)

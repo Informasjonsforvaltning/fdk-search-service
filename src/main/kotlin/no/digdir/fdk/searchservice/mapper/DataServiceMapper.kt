@@ -21,6 +21,7 @@ fun DataService.toSearchObject(id: String, timestamp: Long, deleted: Boolean = f
     losTheme = losTheme?.toSet(),
     organization = publisher,
     provenance = null,
+    wasGeneratedBy = null,
     searchType = SearchType.DATA_SERVICE,
     spatial = null,
     title = title,
