@@ -214,6 +214,7 @@ class KafkaRemovedEventCircuitBreaker(
                 losTheme = null,
                 organization = null,
                 provenance = null,
+                wasGeneratedBy = null,
                 relations = null,
                 spatial = null,
                 title = null,

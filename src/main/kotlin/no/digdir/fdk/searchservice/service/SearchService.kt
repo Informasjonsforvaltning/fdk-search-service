@@ -202,6 +202,14 @@ class SearchService(private val elasticSearchOperations: ElasticsearchOperations
     }
 
     private fun Aggregate.toBucketCounts(aggregateName: String): List<BucketCount> {
+        if (isFilter && aggregateName == FilterFields.Provenance.aggregationName()) {
+            return FilterFields.Provenance.facetFields()
+                .mapNotNull { filter().aggregations()[it.aggregationName()]?._get() as? StringTermsAggregate }
+                .flatMap { it.toBucketCounts() }
+                .groupBy { it.key }
+                .map { (key, counts) -> BucketCount(key = key, count = counts.sumOf { it.count }) }
+        }
+
         val termsAggregate = if (isFilter) {
             filter().aggregations()[aggregateName] ?: return emptyList()
         } else {

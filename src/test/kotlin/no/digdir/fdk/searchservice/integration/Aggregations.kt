@@ -107,6 +107,25 @@ class Aggregations : ApiTestContext() {
     }
 
     @Test
+    fun `provenance is aggregated on codes from both provenance and wasGeneratedBy`() {
+        val result = search(path = datasetsPath)
+        val counts = result.aggregations["provenance"]?.associate { it.key to it.count }
+
+        Assertions.assertEquals(1L, counts?.get("BRUKER"))
+        Assertions.assertEquals(1L, counts?.get("collecting-from-user"))
+        Assertions.assertEquals(1L, counts?.get("ai-creation"))
+        Assertions.assertFalse(result.aggregations.containsKey("wasGeneratedBy"))
+    }
+
+    @Test
+    fun `provenance aggregation ignores its own filter while hits remain filtered`() {
+        val result = search(searchFilter.copy(provenance = SearchFilter(listOf("ai-creation"))), path = datasetsPath)
+
+        Assertions.assertEquals(listOf("dataset.uri.2"), result.hits.map { it.uri })
+        Assertions.assertTrue(result.aggregations["provenance"]?.map { it.key }?.contains("BRUKER") == true)
+    }
+
+    @Test
     fun `datasetType is aggregated on dataset type uri`() {
         val result = search(path = datasetsPath)
         val counts = result.aggregations["datasetType"]?.associate { it.key to it.count }

@@ -32,6 +32,7 @@ internal enum class FilterFields {
     Spatial,
     Uri,
     TransportRelation,
+    WasGeneratedBy,
 }
 
 internal fun FilterFields.jsonPath(): String = when (this) {
@@ -53,6 +54,7 @@ internal fun FilterFields.jsonPath(): String = when (this) {
     FilterFields.Spatial -> "spatial.uri.keyword"
     FilterFields.Uri -> "uri.keyword"
     FilterFields.TransportRelation -> "isRelatedToTransportportal"
+    FilterFields.WasGeneratedBy -> "wasGeneratedBy.code.keyword"
 }
 
 internal fun FilterFields.aggregationName(): String = when (this) {
@@ -74,6 +76,7 @@ internal fun FilterFields.aggregationName(): String = when (this) {
     FilterFields.Spatial -> "spatial"
     FilterFields.Uri -> "uri"
     FilterFields.TransportRelation -> "transportportal"
+    FilterFields.WasGeneratedBy -> "wasGeneratedBy"
 }
 
 internal const val MISSING_VALUE_AGGREGATE = "null"
@@ -97,6 +100,11 @@ private val COUPLED_FACETS: List<Set<FilterFields>> = listOf(
 
 internal fun FilterFields.aggregationExclusions(): Set<FilterFields> = COUPLED_FACETS.firstOrNull { this in it } ?: setOf(this)
 
+internal fun FilterFields.facetFields(): List<FilterFields> = when (this) {
+    FilterFields.Provenance -> listOf(FilterFields.Provenance, FilterFields.WasGeneratedBy)
+    else -> listOf(this)
+}
+
 /**
  * Registers a facet aggregation for [field]: an outer filter aggregation that applies every
  * facet selection except those in [FilterFields.aggregationExclusions], with a nested terms
@@ -113,12 +121,17 @@ internal fun NativeQueryBuilder.addFacetAggregation(
         Aggregation.of { aggregationBuilder ->
             aggregationBuilder
                 .filter(facets.excluding(field.aggregationExclusions()).toFilterQuery())
-                .aggregations(field.aggregationName()) { termsAggregationBuilder ->
-                    termsAggregationBuilder.terms { termsBuilder ->
-                        val sized = termsBuilder.field(field.jsonPath()).size(MAX_AGGREGATION_BUCKETS)
-                        if (missingValue != null) sized.missing(missingValue) else sized
-                    }
-                }
+                .aggregations(
+                    field.facetFields().associate { facetField ->
+                        facetField.aggregationName() to
+                            Aggregation.of { termsAggregationBuilder ->
+                                termsAggregationBuilder.terms { termsBuilder ->
+                                    val sized = termsBuilder.field(facetField.jsonPath()).size(MAX_AGGREGATION_BUCKETS)
+                                    if (missingValue != null) sized.missing(missingValue) else sized
+                                }
+                            }
+                    },
+                )
         },
     )
     return this
@@ -368,7 +381,8 @@ internal fun facetFilterClauses(filters: SearchFilters?): Map<FilterFields, Face
     }
 
     filters.provenance?.value?.takeIf { it.isNotEmpty() }?.let {
-        clauses[FilterFields.Provenance] = FacetFilterClause(filters = listOf(termsFilter(FilterFields.Provenance, it)))
+        clauses[FilterFields.Provenance] =
+            FacetFilterClause(filters = listOf(anyOfFilters(FilterFields.Provenance.facetFields().map { field -> termsFilter(field, it) })))
     }
 
     filters.spatial?.value?.takeIf { it.isNotEmpty() }?.let {

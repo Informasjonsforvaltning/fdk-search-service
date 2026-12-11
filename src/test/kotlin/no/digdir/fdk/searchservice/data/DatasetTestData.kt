@@ -29,6 +29,7 @@ val TEST_NULL_DATASET =
         isOpenData = false,
         spatial = null,
         provenance = null,
+        wasGeneratedBy = null,
         harvest = null,
         catalog = null,
         distribution = null,
@@ -285,11 +286,18 @@ val TEST_DATASET_HIT_IS_OPEN =
         conformsTo = listOf(ObjectWithURI(uri = TEST_DATASET_FILTERS.uri)),
         dcatProfiles = listOf("MOBILITY_DCAT_AP", "HVD_DCAT_AP_NO"),
         dctType = listOf(ReferenceDataCode(uri = NATIONAL_HVD_TYPE, code = "national-hvd", prefLabel = null)),
+        wasGeneratedBy =
+        listOf(
+            ReferenceDataCode(uri = COLLECTING_FROM_USER_ACTIVITY, code = "collecting-from-user", prefLabel = null),
+            ReferenceDataCode(uri = AI_CREATION_ACTIVITY, code = "ai-creation", prefLabel = null),
+        ),
     )
 
 const val EU_HVD_DATASET_TYPE = "http://publications.europa.eu/resource/authority/dataset-type/HVD"
 const val NATIONAL_HVD_TYPE = "https://data.norge.no/vocabulary/high-value-dataset-type#national-hvd"
 const val NATIONAL_BASIC_DATA_TYPE = "https://data.norge.no/vocabulary/high-value-dataset-type#national-basic-data"
+const val COLLECTING_FROM_USER_ACTIVITY = "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"
+const val AI_CREATION_ACTIVITY = "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation"
 
 val basePath = "http://purl.org/dc/terms"
 val DATASET_WITH_RELATIONS =

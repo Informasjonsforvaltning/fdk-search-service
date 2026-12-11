@@ -23,6 +23,7 @@ fun Dataset.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     losTheme = losTheme?.toSet(),
     organization = publisher,
     provenance = provenance,
+    wasGeneratedBy = wasGeneratedBy?.toSet(),
     searchType = SearchType.DATASET,
     spatial = spatial?.toSet(),
     title = title,

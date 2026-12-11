@@ -17,6 +17,7 @@ data class Dataset(
     val isOpenData: Boolean?,
     val spatial: List<ReferenceDataCode>?,
     val provenance: ReferenceDataCode?,
+    val wasGeneratedBy: List<ReferenceDataCode>?,
     val harvest: HarvestMetadata?,
     val distribution: List<Distribution>?,
     val conformsTo: List<ObjectWithURI>?,

@@ -21,6 +21,7 @@ fun Concept.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     losTheme = null,
     organization = publisher,
     provenance = null,
+    wasGeneratedBy = null,
     searchType = SearchType.CONCEPT,
     spatial = null,
     title = prefLabel,

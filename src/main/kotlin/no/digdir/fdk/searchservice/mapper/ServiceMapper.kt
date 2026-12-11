@@ -23,6 +23,7 @@ fun Service.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     losTheme = losTheme?.toSet(),
     organization = getOrganization()?.toSearchOrg(),
     provenance = null,
+    wasGeneratedBy = null,
     searchType = SearchType.SERVICE,
     spatial = spatial?.toSet(),
     title = title,

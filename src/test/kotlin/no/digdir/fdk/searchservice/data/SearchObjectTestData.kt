@@ -36,6 +36,7 @@ val TEST_NULL_SEARCH_OBJECT =
         additionalTitles = null,
         dcatProfiles = null,
         datasetType = null,
+        wasGeneratedBy = null,
     )
 
 val TEST_SEARCH_OBJECT_AND_HIT_ALL_FIELDS =
