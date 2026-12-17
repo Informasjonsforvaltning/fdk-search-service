@@ -1,8 +1,5 @@
 package no.digdir.fdk.searchservice.elastic
 
-import co.elastic.clients.transport.TransportOptions
-import co.elastic.clients.transport.rest5_client.Rest5ClientOptions
-import co.elastic.clients.transport.rest5_client.low_level.RequestOptions
 import no.digdir.fdk.searchservice.configuration.ElasticProperties
 import org.apache.hc.core5.ssl.SSLContextBuilder
 import org.springframework.context.annotation.Bean
@@ -58,16 +55,5 @@ class ElasticsearchConfig(private val elasticProperties: ElasticProperties) : El
             .withConnectTimeout(Duration.ofSeconds(120))
 
         return builder.build()
-    }
-
-    override fun transportOptions(): TransportOptions {
-        val acceptRequestOptions =
-            RequestOptions.DEFAULT
-                .toBuilder()
-                .addHeader("Accept", "application/vnd.elasticsearch+json;compatible-with=8")
-                .addHeader("Content-Type", "application/vnd.elasticsearch+json;compatible-with=8")
-                .build()
-
-        return Rest5ClientOptions(acceptRequestOptions, false)
     }
 }
