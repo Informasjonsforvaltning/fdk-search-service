@@ -67,7 +67,7 @@ abstract class ApiTestContext {
 
     companion object {
         val elasticContainer: ElasticsearchContainer =
-            ElasticsearchContainer("docker.elastic.co/elasticsearch/elasticsearch:8.10.2")
+            ElasticsearchContainer("docker.elastic.co/elasticsearch/elasticsearch:9.5.8")
                 .withEnv(ELASTIC_ENV_VALUES)
                 .waitingFor(LogMessageWaitStrategy().withRegEx(".*\"message\":\"started.*"))
 
