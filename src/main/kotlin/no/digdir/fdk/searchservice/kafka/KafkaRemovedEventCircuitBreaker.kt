@@ -224,6 +224,7 @@ class KafkaRemovedEventCircuitBreaker(
                 additionalTitles = null,
                 dcatProfiles = null,
                 datasetType = null,
+                conceptStatus = null,
             ).let { save(it) }
         }
     }

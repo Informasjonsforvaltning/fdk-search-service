@@ -32,6 +32,7 @@ fun Event.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false) 
     additionalTitles = null,
     dcatProfiles = null,
     datasetType = null,
+    conceptStatus = null,
 )
 
 fun Event.getRelations(): Set<Relation> {

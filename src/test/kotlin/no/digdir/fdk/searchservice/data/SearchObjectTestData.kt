@@ -36,6 +36,7 @@ val TEST_NULL_SEARCH_OBJECT =
         additionalTitles = null,
         dcatProfiles = null,
         datasetType = null,
+        conceptStatus = null,
         wasGeneratedBy = null,
     )
 

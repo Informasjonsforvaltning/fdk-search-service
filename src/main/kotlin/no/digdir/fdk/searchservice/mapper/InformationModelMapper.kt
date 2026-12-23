@@ -31,6 +31,7 @@ fun InformationModel.toSearchObject(id: String, timestamp: Long, deleted: Boolea
     additionalTitles = null,
     dcatProfiles = null,
     datasetType = null,
+    conceptStatus = null,
 )
 
 fun InformationModel.getRelations(): Set<Relation> {
