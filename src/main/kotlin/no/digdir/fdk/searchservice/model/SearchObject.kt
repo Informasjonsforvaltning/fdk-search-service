@@ -48,6 +48,7 @@ data class SearchObject(
     val dcatProfiles: Set<String>?,
     val datasetType: Set<ReferenceDataCode>?,
     val wasGeneratedBy: Set<ReferenceDataCode>?,
+    val conceptStatus: LocalizedStrings?,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)

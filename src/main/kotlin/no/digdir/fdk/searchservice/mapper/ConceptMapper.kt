@@ -32,6 +32,7 @@ fun Concept.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     additionalTitles = listOf(hiddenLabel ?: emptyList(), altLabel ?: emptyList()).flatten().toSet(),
     dcatProfiles = null,
     datasetType = null,
+    conceptStatus = status,
 )
 
 fun Concept.getRelations(): Set<Relation> {

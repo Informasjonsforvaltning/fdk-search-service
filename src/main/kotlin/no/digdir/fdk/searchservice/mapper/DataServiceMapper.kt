@@ -32,6 +32,7 @@ fun DataService.toSearchObject(id: String, timestamp: Long, deleted: Boolean = f
     additionalTitles = null,
     dcatProfiles = null,
     datasetType = null,
+    conceptStatus = null,
 )
 
 fun DataService.extractPrefixedFormats(): Set<String> {

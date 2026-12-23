@@ -34,6 +34,7 @@ fun Dataset.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     additionalTitles = null,
     dcatProfiles = dcatProfiles?.toSet(),
     datasetType = dctType?.toSet(),
+    conceptStatus = null,
 )
 
 fun Dataset.extractPrefixedFormats(): Set<String> {
