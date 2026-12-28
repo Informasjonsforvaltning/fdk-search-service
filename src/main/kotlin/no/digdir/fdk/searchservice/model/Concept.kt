@@ -22,4 +22,5 @@ data class Concept(
     val seeAlso: List<String>?,
     val hiddenLabel: List<LocalizedStrings>?,
     val altLabel: List<LocalizedStrings>?,
+    val status: LocalizedStrings?,
 )

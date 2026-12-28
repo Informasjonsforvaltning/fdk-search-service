@@ -34,6 +34,7 @@ fun Service.toSearchObject(id: String, timestamp: Long, deleted: Boolean = false
     additionalTitles = null,
     dcatProfiles = null,
     datasetType = null,
+    conceptStatus = null,
 )
 
 private fun Service.getOrganization() = if (hasCompetentAuthority.isNullOrEmpty()) {

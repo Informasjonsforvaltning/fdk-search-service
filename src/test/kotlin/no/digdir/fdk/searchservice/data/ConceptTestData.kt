@@ -31,11 +31,13 @@ val TEST_NULL_CONCEPT =
         genericRelation = null,
         altLabel = null,
         hiddenLabel = null,
+        status = null,
     )
 
 val TEST_CONCEPT_HIT_ALL_FIELDS =
     TEST_NULL_CONCEPT.copy(
         identifier = "concept.uri.0",
+        status = LocalizedStrings(nb = "gjeldende", nn = "gjeldande", no = "gjeldende", en = "current"),
         publisher =
         Organization(
             orgPath = "/STAT/102117858",

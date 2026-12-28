@@ -1,12 +1,16 @@
 package no.digdir.fdk.searchservice.unit
 
+import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import com.fasterxml.jackson.module.kotlin.readValue
 import no.digdir.fdk.searchservice.data.EU_HVD_DATASET_TYPE
 import no.digdir.fdk.searchservice.data.NATIONAL_BASIC_DATA_TYPE
 import no.digdir.fdk.searchservice.data.TEST_CONCEPT_HIT_ALL_FIELDS
 import no.digdir.fdk.searchservice.data.TEST_DATASET_FILTERS
 import no.digdir.fdk.searchservice.data.TEST_DATASET_HIT_ALL_FIELDS
 import no.digdir.fdk.searchservice.data.TEST_DATASET_HIT_IS_OPEN
+import no.digdir.fdk.searchservice.data.TEST_NULL_CONCEPT
 import no.digdir.fdk.searchservice.mapper.toSearchObject
+import no.digdir.fdk.searchservice.model.Concept
 import no.digdir.fdk.searchservice.model.LocalizedStrings
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
@@ -52,6 +56,35 @@ class MappingTest {
             null,
             TEST_DATASET_HIT_ALL_FIELDS.toSearchObject(id = "1234", timestamp = 1727765537686).dcatProfiles,
         )
+    }
+
+    @Test
+    fun `concept status is mapped to conceptStatus`() {
+        assertEquals(
+            LocalizedStrings(nb = "gjeldende", nn = "gjeldande", no = "gjeldende", en = "current"),
+            TEST_CONCEPT_HIT_ALL_FIELDS.toSearchObject(id = "1234", timestamp = 1727765537686).conceptStatus,
+        )
+    }
+
+    @Test
+    fun `concept without status has no conceptStatus`() {
+        assertEquals(null, TEST_NULL_CONCEPT.toSearchObject(id = "1234", timestamp = 1727765537686).conceptStatus)
+    }
+
+    @Test
+    fun `status in the parse event is read into the concept`() {
+        val concept: Concept = jacksonObjectMapper().readValue(
+            """{"identifier":"concept.uri","status":{"nb":"utkast","en":"draft"}}""",
+        )
+        assertEquals(
+            LocalizedStrings(nb = "utkast", nn = null, no = null, en = "draft"),
+            concept.toSearchObject(id = "1234", timestamp = 1727765537686).conceptStatus,
+        )
+    }
+
+    @Test
+    fun `datasets have no conceptStatus`() {
+        assertEquals(null, TEST_DATASET_HIT_ALL_FIELDS.toSearchObject(id = "1234", timestamp = 1727765537686).conceptStatus)
     }
 }
 
